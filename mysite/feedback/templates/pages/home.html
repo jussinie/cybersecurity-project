@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+    <title>Feedback app</title>
+</head>
+
+<body>
+    <h1>Welcome to the Feedback app.</h1>
+    <h3>Feedback received: </h3>
+
+    <ul>
+        {% for feedback in feedbacks %}
+        <li>
+            <b>{{feedback.title}}</b></br>
+            {{feedback.content}}</br>
+        </li>
+        {% endfor %}
+    </ul>
+    
+    <form action="{% url 'logout' %}" method="POST">
+        {% csrf_token %}
+        <button type="submit">Log Out</button>
+    </form>
+
+</body>
+
+</html>
