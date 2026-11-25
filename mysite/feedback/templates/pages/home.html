@@ -8,12 +8,17 @@
 <body>
     <h1>Welcome to the Feedback app.</h1>
     <h3>Feedback received: </h3>
+    {% if user.is_authenticated %}
+    <button type="button" style="background: #e5e7eb;">
+        logged in: {{ user.username }}
+    </button>
+    {% endif %}
 
     <ul>
         {% for feedback in feedbacks %}
         <li>
-            <b>{{feedback.title}}</b></br>
-            {{feedback.content}}</br>
+            <a href="{% url 'feedback' feedback.id %}"><b>{{ feedback.title }}</b></a><br>
+            {{ feedback.content }}<br>
         </li>
         {% endfor %}
     </ul>

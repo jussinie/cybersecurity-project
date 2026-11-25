@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+    <title>Piece of feedback</title>
+</head>
+
+{% if user.is_authenticated %}
+  <button type="button" style="background: #e5e7eb;">
+    logged in: {{ user.username }}
+  </button>
+{% endif %}
+
+<body>
+    <h3>Feedback received: </h3>
+    <ul>
+        <li>
+            <b>{{feedback.title}}</b></br>
+            {{feedback.content}}</br>
+        </li>
+    </ul>
+    
+    <a href="{% url 'home' %}" class="btn btn-secondary">
+    ← Back to Feedback
+    </a>
+
+</body>
+
+</html>
