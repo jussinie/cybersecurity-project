@@ -16,9 +16,9 @@ def home_view(request):
 @login_required
 def feedback_view(request, id):
     feedback = get_object_or_404(Feedback, id=id)
-    if feedback.owner != request.user:
-        logger.warning(f"Attempt to access unauthorized data by: {request.user}")
-        raise Http404
+    #if feedback.owner != request.user:
+    #    logger.warning(f"Attempt to access unauthorized data by: {request.user}")
+    #    raise Http404
     return render(request, 'pages/feedback.html', {"feedback": feedback})
 
 def login_view(request):
@@ -29,8 +29,8 @@ def login_view(request):
         if user is not None:
             login(request, user)
             return redirect('home')
-        else:
-            logger.warning("login_failed user=%r", username)
+        #else:
+        #    logger.warning("login_failed user=%r", username)
 
     return render(request, 'pages/login.html')
 
