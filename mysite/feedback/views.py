@@ -1,8 +1,11 @@
+import logging
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth import authenticate, login, logout
 from django.contrib.auth.decorators import login_required
+from django.http import Http404
 from .models import Feedback
 
+logger = logging.getLogger(__name__)
 
 @login_required
 def home_view(request):
@@ -13,7 +16,9 @@ def home_view(request):
 @login_required
 def feedback_view(request, id):
     feedback = get_object_or_404(Feedback, id=id)
-    #feedback = get_object_or_404(Feedback, id=id, owner=request.user)
+    if feedback.owner != request.user:
+        logger.warning(f"Attempt to access unauthorized data by: {request.user}")
+        raise Http404
     return render(request, 'pages/feedback.html', {"feedback": feedback})
 
 def login_view(request):
@@ -25,7 +30,7 @@ def login_view(request):
             login(request, user)
             return redirect('home')
         else:
-            print("error!")
+            logger.warning("login_failed user=%r", username)
 
     return render(request, 'pages/login.html')
 
