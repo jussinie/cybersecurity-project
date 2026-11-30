@@ -17,6 +17,26 @@ How this presents itself in the app is that both Alice and Bob can see each othe
 The flaw is visible on this row: /Users/jussi.niemi/Developer/Jussi/CSB-project/mysite/feedback/views.py#L15. It happens as the app only reads the id of the feedback, but not the owner. The page is visible only for a logged in user, but it doesn't check if it is the correct user. 
 **How to fix it:**
 
+## FLAW 2: Security Logging and Monitoring Failures
+**Exact source link pinpointing flaw 2:** Line 128 in settings.py
+
+**Description of flaw:**
+By default, there is no logging in a default Django project. This means that unless added, there is no way to detect potential breaches. 
+
+**How to fix it:**
+We can fix this by setting up the logging so we see what is going on in the application. To fix this flaw, I set up a simple logging in settings.py#L128 that prints the warnings to terminal. This way, if a user tries to log in and enters a wrong password, line is logged for that event. In a production software, these would naturally be stored permanently to a safe place, but for this simple application we just print them to demonstrate the fix. The second place where logging is used is if user tries to access a resource (Feedback) they are not authorized to open. These are not accessible from the UI itself, but the user needs to make a dedicated effort and edit the URL. If they try to fetch the resource, an error is raised and this event is logged in terminal. 
+
+## FLAW 3: Identification and Authentication Failures
+**Exact source link pinpointing flaw 3:** 
+
+**Description of flaw:**
+In the current state, the app doesn't prevent malicious actor from trying to brute force a (weak) password. It also doesn't protect againt password spraying nor 
+
+
+
+**How to fix it:**
+The fix is to implement a failure limit, cool-off and eventual account lockout for too many failed attempts. In a real production application, one would want to ensure that it is not possible by the malicious actor to lock out a user and thus create a denial of service situation. We would want to use both username and IP to identify an attack, and also protect against a case where one password is tested against different accounts. MFA would be even stronger alternative for protection. However, as we have an exercise here, we will just go with checking if there are too many attempts on a given username. A custom backend is written to cache the attempts and if there are too many (5), then the user is locked out for 15 minutes or until the dev server is restarted.
+
 
 (2) Cryptographic Failures, (3) Injection, (4) Identification and Authentication Failures, (5) Security Logging and Monitoring Failures.
 
