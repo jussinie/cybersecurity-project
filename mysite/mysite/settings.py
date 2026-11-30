@@ -139,3 +139,6 @@ LOGGING = {
         "level": "INFO",
     },
 }
+
+# Adding a custom backend for the account lockout
+#AUTHENTICATION_BACKENDS = ["mysite.backends.LockoutBackend"]

@@ -29,8 +29,8 @@ def login_view(request):
         if user is not None:
             login(request, user)
             return redirect('home')
-        #else:
-        #    logger.warning("login_failed user=%r", username)
+        else:
+            logger.warning("login_failed user=%r", username)
 
     return render(request, 'pages/login.html')
 
