@@ -4,12 +4,28 @@ from django.contrib.auth import authenticate, login, logout
 from django.contrib.auth.decorators import login_required
 from django.http import Http404
 from .models import Feedback
+from django.db import connection
 
 logger = logging.getLogger(__name__)
 
 @login_required
 def home_view(request):
-    feedbacks = Feedback.objects.filter(owner=request.user)
+    # Adding the injection flaw: 
+    query = request.GET.get("query")
+    field = request.GET.get("field")
+    print(f'{field}, {query}')
+    if field and query is not None:
+        #Allow-list is the fix to the flaw
+        #if field not in {"title", "content"}:
+        #    field = "title"
+        sql = (f"SELECT id, title, content FROM feedback_feedback WHERE owner_id = %s AND {field} LIKE %s")
+        with connection.cursor() as cursor:
+            cursor.execute(sql, [request.user.id, f"%{query}%"])
+            rows = cursor.fetchall()
+        feedbacks = [{"id": r[0], "title": r[1], "content": r[2]} for r in rows]
+    else:
+        feedbacks = Feedback.objects.filter(owner=request.user)
+    
     context = {'feedbacks': feedbacks}
     return render(request, 'pages/home.html', context)
 
