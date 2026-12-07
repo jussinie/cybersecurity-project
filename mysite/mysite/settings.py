@@ -147,6 +147,6 @@ LOGIN_URL = 'login'
 #Custom backend is in mysite/backends.py, not commented out as it is never read if row 148 commented here.
 #AUTHENTICATION_BACKENDS = ["mysite.backends.LockoutBackend"]
 
-#For encryption in flaw 5
+#For encryption in flaw 5. Read row 71 in /feedback/views.py to see what needs to be uncommented there to fix this.
 #load_dotenv(BASE_DIR.parent / ".env")
 #FEEDBACK_ENCRYPTION_KEY = os.getenv("FEEDBACK_ENCRYPTION_KEY")
