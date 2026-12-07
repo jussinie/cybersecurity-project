@@ -20,7 +20,7 @@ def home_view(request):
     field = request.GET.get("field")
     print(f'{field}, {query}')
     if field and query is not None:
-        #Allow-list is the fix to the flaw
+        #Allow-list is the fix to the flaw 4. Uncomment rows 24-25.
         #if field not in {"title", "content"}:
         #    field = "title"
         sql = (f"SELECT id, title, content FROM feedback_feedback WHERE owner_id = %s AND {field} LIKE %s")
