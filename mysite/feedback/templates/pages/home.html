@@ -32,7 +32,24 @@
         </li>
         {% endfor %}
     </ul>
+
+    <h3>Add feedback to a colleague</h3>
+    <p>The recipient won't know who sent the feedback, but please note that your email is sent with the request so HR can get back to you if needed. </p>
     
+    <form action="{% url 'add_feedback' %}" method="POST">
+        {% csrf_token %}
+        <input name="title" placeholder="Title">
+        <input name="content" placeholder="Content">
+        <select name="receiver" required>
+            <option value="" disabled selected>Select colleague</option>
+            {% for colleague in users %}
+            <option value="{{ colleague.id }}">{{ colleague.username }}</option>
+            {% endfor %}
+        </select>
+        <button type="submit">Send feedback</button>
+    </form>
+    <a href="{% url 'home' %}">Clear search results</a>
+
     <form action="{% url 'logout' %}" method="POST">
         {% csrf_token %}
         <button type="submit">Log Out</button>

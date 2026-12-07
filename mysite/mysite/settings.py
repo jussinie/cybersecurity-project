@@ -11,6 +11,8 @@ https://docs.djangoproject.com/en/4.2/ref/settings/
 """
 
 from pathlib import Path
+import os
+from dotenv import load_dotenv
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -125,20 +127,26 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 LOGIN_URL = 'login'
 
-#Initial setup without logging. Fix implemented below. 
-LOGGING = {
-    "version": 1,
-    "disable_existing_loggers": False,
-    "handlers": {
-        "console": {
-            "class": "logging.StreamHandler",
-        },
-    },
-    "root": {
-        "handlers": ["console"],
-        "level": "INFO",
-    },
-}
+#Initial setup without logging. Fix for flaw 2 implemented below (130-143). 
+#Also remember to uncomment lines 42-44 and 55-57 in views.py
+#LOGGING = {
+#    "version": 1,
+#    "disable_existing_loggers": False,
+#    "handlers": {
+#        "console": {
+#            "class": "logging.StreamHandler",
+#        },
+#    },
+#    "root": {
+#        "handlers": ["console"],
+#        "level": "INFO",
+#    },
+#}
 
-# Adding a custom backend for the account lockout
+#Adding a custom backend for the account lockout in flaw 3
+#Custom backend is in mysite/backends.py, not commented out as it is never read if row 148 commented here.
 #AUTHENTICATION_BACKENDS = ["mysite.backends.LockoutBackend"]
+
+#For encryption in flaw 5
+#load_dotenv(BASE_DIR.parent / ".env")
+#FEEDBACK_ENCRYPTION_KEY = os.getenv("FEEDBACK_ENCRYPTION_KEY")
