@@ -15,5 +15,7 @@ Installation instructions (Mac/Linux):
 * Available users/passwords: 
     * bob/squarepants
     * alice/redqueen
+* In case you want to open the Django admin portal for flaw 5, create a superuser with: 
+    * python mysite/manage.py createsuperuser
 
 Essay.md states the flaws and how they can be fixed. 

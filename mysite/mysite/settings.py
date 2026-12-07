@@ -127,8 +127,8 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 LOGIN_URL = 'login'
 
-#Initial setup without logging. Fix for flaw 2 implemented below (130-143). 
-#Also remember to uncomment lines 42-44 and 55-57 in views.py
+#Initial setup without logging. Fix for flaw 2 implemented below (132-144). 
+#Also remember to uncomment lines 43-45 and 57-58 in views.py
 #LOGGING = {
 #    "version": 1,
 #    "disable_existing_loggers": False,

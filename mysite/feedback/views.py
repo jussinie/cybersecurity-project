@@ -39,7 +39,7 @@ def home_view(request):
 @login_required
 def feedback_view(request, id):
     feedback = get_object_or_404(Feedback, id=id)
-    #Turn on to fix flaw 1 by removing comment from 43, 45. For flaw 2, uncomment row 44. 
+    #Turn on to fix flaw 1 by removing comment from 43 and 45. For flaw 2, uncomment row 44 and keep row 43 uncommented. 
     #if feedback.owner != request.user:
     #    logger.warning(f"Attempt to access unauthorized data by: {request.user}")
     #    raise Http404
@@ -68,7 +68,8 @@ def add_feedback_view(request):
     if request.method == 'POST':
         sender_email = request.user.email
         encoded_email = base64.b64encode(sender_email.encode("utf-8")).decode("utf-8")
-        #Fix for flaw 5
+        #Fix for flaw 5. Remember to uncomment lines 151-152 in settings.py to enable the dotenv and add encryption.
+        #Also uncomment row 80 and comment out row 81 to fix flaw 5.
         #fernet = Fernet(settings.FEEDBACK_ENCRYPTION_KEY.encode("utf-8"))
         #encrypted_email = fernet.encrypt(sender_email.encode("utf-8")).decode("utf-8")
         receiver = request.POST.get('receiver')
