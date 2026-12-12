@@ -91,11 +91,11 @@ def decrypt_sender_email(email):
         return "not able to decrypt"
 
 # Here is the addition to fix flaw 5. 
-# Admins are shown all feedback and also the encrypted sender email so they can reach out to the individuals, if needed.
+# Admins are shown all feedback and also the decrypted sender email so they can reach out to the individuals, if needed.
 # It doesn't have the injection flaw, as that is demonstrated in the home view. 
 # I also did not remove the old emails or the encoded ones, just decrypted the feedback where email was encrypted. Otherwise, an error is raised.
 # There is a new user ruth/hr-big-boss that can use the admin view through staff permissions.
-
+# When testing the fix, remember to uncomment rows 151 and 152 from settings.py
 @login_required
 def hr_view(request):
     if not request.user.is_staff:
