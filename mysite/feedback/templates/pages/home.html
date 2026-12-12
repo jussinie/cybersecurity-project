@@ -13,6 +13,9 @@
         logged in: {{ user.username }}
     </button>
     {% endif %}
+    {% if user.is_staff %}
+        <a href="{% url 'hr' %}">HR view</a>
+    {% endif %}
 
     <form method="GET">
         <select name="field">

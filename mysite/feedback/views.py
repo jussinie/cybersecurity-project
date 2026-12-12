@@ -81,3 +81,43 @@ def add_feedback_view(request):
             Feedback.objects.create(owner=recipient, title=title, content=content, sender_email=encoded_email)
     return redirect('home')
 
+def decrypt_sender_email(email):
+    if not email:
+        return ""
+    try:
+        fernet = Fernet(settings.FEEDBACK_ENCRYPTION_KEY.encode("utf-8"))
+        return fernet.decrypt(email.encode("utf-8")).decode("utf-8")
+    except Exception:
+        return "not able to decrypt"
+
+# Here is the addition to fix flaw 5. 
+# Admins are shown all feedback and also the encrypted sender email so they can reach out to the individuals, if needed.
+# It doesn't have the injection flaw, as that is demonstrated in the home view. 
+# I also did not remove the old emails or the encoded ones, just decrypted the feedback where email was encrypted. Otherwise, an error is raised.
+# There is a new user ruth/hr-big-boss that can use the admin view through staff permissions.
+
+@login_required
+def hr_view(request):
+    if not request.user.is_staff:
+        return redirect('home')
+
+    query = request.GET.get("query")
+    field = request.GET.get("field")
+    print(f'{field}, {query}')
+    if field and query is not None:
+        if field not in {"title", "content"}:
+            field = "title"
+        sql = (f"SELECT id, title, content, sender_email FROM feedback_feedback WHERE {field} LIKE %s")
+        with connection.cursor() as cursor:
+            cursor.execute(sql, [f"%{query}%"])
+            rows = cursor.fetchall()
+        feedbacks = [{"id": r[0], "title": r[1], "content": r[2], "sender_email": r[3]} for r in rows]
+        #feedbacks = [{"id": r[0], "title": r[1], "content": r[2], "sender_email": decrypt_sender_email(r[3])} for r in rows]
+    else:
+        #feedbacks = [{"id": f.id, "title": f.title, "content": f.content, "sender_email": decrypt_sender_email(f.sender_email)} for f in Feedback.objects.all()]
+        feedbacks = Feedback.objects.all()
+
+    users = User.objects.exclude(id=request.user.id)   
+    context = {'feedbacks': feedbacks, 'users': users}
+
+    return render(request, 'pages/hr.html', context)

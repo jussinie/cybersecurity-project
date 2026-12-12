@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+    <title>Feedback app</title>
+</head>
+
+<body>
+    <h1>HR View - confidential</h1>
+    <p>Below is all the feedback given and who gave it. </p>
+    <h3>All feedback given: </h3>
+    {% if user.is_authenticated %}
+    <button type="button" style="background: #e5e7eb;">
+        logged in: {{ user.username }}
+    </button>
+    {% endif %}
+    <a href="{% url 'home' %}" class="btn btn-secondary">
+    ← Back to Home
+    </a>
+
+    <form method="GET">
+        <select name="field">
+            <option value="title">Title</option>
+            <option value="content">Content</option>
+        </select>
+        <input name="query" placeholder="Search">
+        <button type="submit">Search</button>
+    </form>
+    <a href="{% url 'hr' %}">Clear search results</a>
+
+    <ul>
+        {% for feedback in feedbacks %}
+        <li>
+            <a href="{% url 'feedback' feedback.id %}"><b>{{ feedback.title }}</b></a><br>
+            {{ feedback.content }}<br>
+            <p>Sender: {{feedback.sender_email}}</p>
+            
+        </li>
+        {% endfor %}
+    </ul>
+</body>
+
+</html>
